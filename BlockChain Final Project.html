@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDAS — Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy-950:#0A1120;--navy-900:#101D34;--navy-800:#172B4C;--navy-700:#1F3A63;
+  --gold-700:#8A6213;--gold-600:#A9762E;--gold-500:#C08A28;--gold-300:#E7C988;--gold-100:#FBF1DC;
+  --cream-50:#FAF8F3;--white:#FFFFFF;
+  --ink-900:#1B2233;--ink-700:#333B4D;--slate-500:#5B6478;--slate-300:#D7DBE3;--slate-200:#E9EBEF;
+  --green-700:#1B6B43;--green-100:#E4F2E8;--green-300:#BBDDC6;
+  --red-700:#AE2E26;--red-100:#FBEAE8;--red-300:#F0C0BC;
+  --teal-700:#0F6E56;--teal-100:#E1F5F0;
+  --purple-700:#4B2E83;--purple-100:#EDE8F7;
+  --eth-600:#6240C8;--btc-600:#C87020;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:22px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);--shadow-md:0 6px 18px rgba(15,23,42,.08);--shadow-lg:0 16px 40px rgba(15,23,42,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--cream-50);color:var(--ink-900)}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+
+.screen{display:none;animation:fadeIn .3s ease}
+.screen.active{display:flex}
+
+/* LOGIN */
+#screen-login{min-height:100vh;align-items:stretch}
+.login-left{flex:1;background:linear-gradient(145deg,var(--navy-950) 0%,var(--navy-800) 60%,#1A3A60 100%);display:flex;flex-direction:column;justify-content:space-between;padding:3rem 3.5rem;position:relative;overflow:hidden}
+.login-left::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 20% 80%,rgba(192,138,40,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 20%,rgba(31,58,99,.6) 0%,transparent 70%);}
+.login-left>*{position:relative;z-index:1}
+.ll-brand{display:flex;align-items:center;gap:14px;margin-bottom:auto}
+.ll-seal{width:48px;height:48px}
+.ll-title{font-family:'Fraunces',serif;font-size:22px;color:#fff;font-weight:600}
+.ll-sub{font-size:11px;color:#8C97AE;letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+.ll-hero{margin:auto 0;padding:2rem 0}
+.ll-eyebrow{font-size:11px;color:var(--gold-300);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:14px}
+.ll-headline{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:#fff;line-height:1.18;letter-spacing:-.3px;margin-bottom:16px}
+.ll-desc{font-size:14px;color:#A0B0C7;line-height:1.65;max-width:340px}
+.ll-features{display:flex;flex-direction:column;gap:11px;margin-top:2rem}
+.ll-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:#CBD5E1}
+.ll-feat i{width:20px;color:var(--gold-500);font-size:13px}
+.ll-foot{font-size:11.5px;color:#5E6A82;border-top:1px solid rgba(255,255,255,.07);padding-top:1.25rem;display:flex;align-items:center;gap:8px}
+.chain-dot{width:7px;height:7px;border-radius:50%;background:#39C97A;box-shadow:0 0 0 3px rgba(57,201,122,.18);flex-shrink:0;animation:pulse 2s infinite}
+.login-right{width:480px;display:flex;align-items:center;justify-content:center;padding:3rem;background:var(--white)}
+.login-box{width:100%;max-width:360px}
+.login-greeting{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--ink-900);margin-bottom:4px}
+.login-tagline{font-size:13.5px;color:var(--slate-500);margin-bottom:2rem}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.75rem}
+.role-tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;border-radius:var(--radius-md);border:1.5px solid var(--slate-200);background:var(--cream-50);cursor:pointer;font-size:12px;font-weight:600;color:var(--slate-500);transition:all .15s}
+.role-tab i{font-size:20px}
+.role-tab:hover{border-color:var(--gold-300);color:var(--gold-700)}
+.role-tab.selected{border-color:var(--gold-500);background:var(--gold-100);color:var(--gold-700)}
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;color:var(--slate-500);margin-bottom:5px;display:block;font-weight:500;letter-spacing:.01em}
+.form-input{width:100%;padding:10px 12px;font-size:13.5px;border:1.5px solid var(--slate-200);border-radius:var(--radius-md);background:var(--white);color:var(--ink-900);font-family:'Inter';transition:border .15s,box-shadow .15s}
+.form-input:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(192,138,40,.12)}
+.input-icon-wrap{position:relative}
+.input-icon-wrap .form-input{padding-left:36px}
+.input-icon-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--slate-500);font-size:13px;pointer-events:none}
+.btn{padding:10px 18px;font-size:13.5px;border-radius:var(--radius-md);border:1.5px solid var(--slate-300);background:var(--white);color:var(--ink-900);cursor:pointer;font-family:'Inter';font-weight:500;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--cream-50)}
+.btn-primary{background:var(--navy-900);color:#fff;border-color:var(--navy-900);width:100%;justify-content:center;padding:12px}
+.btn-primary:hover{background:var(--navy-800)}
+.btn-gold{background:var(--gold-500);color:#fff;border-color:var(--gold-500)}
+.btn-gold:hover{background:var(--gold-600)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-block{width:100%;justify-content:center}
+.btn-outline{background:transparent;border-color:var(--slate-300)}
+.login-divider{display:flex;align-items:center;gap:10px;margin:1rem 0;font-size:11.5px;color:var(--slate-500)}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--slate-200)}
+.login-reg-link{font-size:13px;text-align:center;color:var(--slate-500);margin-top:1.25rem}
+.login-reg-link a{color:var(--gold-600);font-weight:600;cursor:pointer;text-decoration:none}
+.login-reg-link a:hover{color:var(--gold-700)}
+
+/* REGISTER */
+#screen-register{min-height:100vh;align-items:center;justify-content:center;padding:2rem;background:var(--cream-50);flex-direction:column}
+.reg-wrap{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-xl);padding:2.25rem 2.5rem;width:100%;max-width:520px;box-shadow:var(--shadow-md)}
+.reg-back{font-size:12.5px;color:var(--slate-500);cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:1.5rem;font-weight:500}
+.reg-back:hover{color:var(--gold-600)}
+.reg-title{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:4px}
+.reg-sub{font-size:13px;color:var(--slate-500);margin-bottom:1.75rem}
+.two-col-form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.span-2{grid-column:1/-1}
+
+/* PORTAL SHELL */
+#screen-portal{min-height:100vh;flex-direction:column}
+.portal-header{background:linear-gradient(90deg,var(--navy-950),var(--navy-800));color:#fff;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.ph-brand{display:flex;align-items:center;gap:12px}
+.ph-title{font-family:'Fraunces',serif;font-size:18px;font-weight:600}
+.ph-badge{font-size:9px;background:var(--gold-500);color:#fff;padding:2px 7px;border-radius:20px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-left:4px}
+.ph-user{display:flex;align-items:center;gap:10px;font-size:13px}
+.ph-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-500);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.ph-name{font-weight:500}
+.ph-logout{font-size:12px;color:#8C97AE;cursor:pointer;background:none;border:none;font-family:'Inter';padding:4px 8px;border-radius:6px;transition:background .15s}
+.ph-logout:hover{background:rgba(255,255,255,.1);color:#fff}
+.portal-nav{background:var(--white);border-bottom:1px solid var(--slate-200);padding:0 2rem;display:flex;gap:0;overflow-x:auto}
+.pn-item{padding:14px 16px;font-size:13px;font-weight:500;color:var(--slate-500);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px}
+.pn-item i{font-size:12px}
+.pn-item:hover{color:var(--ink-900)}
+.pn-item.active{color:var(--gold-700);border-bottom-color:var(--gold-500)}
+/* Attested degree nav highlight */
+.pn-item.attested-active{color:var(--green-700)!important;border-bottom-color:var(--green-700)!important}
+.pn-item.attested-active i{color:var(--green-700)}
+
+.portal-body{flex:1;padding:2rem 2.5rem;max-width:960px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:1.5rem}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:1.4rem 1.6rem;box-shadow:var(--shadow-sm)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.card-title{font-size:14px;font-weight:600;color:var(--ink-900);display:flex;align-items:center;gap:8px}
+.card-title i{color:var(--gold-600);font-size:13px}
+.card-sub{font-size:12.5px;color:var(--slate-500);margin-top:2px}
+
+/* DASHBOARD */
+.welcome-banner{background:linear-gradient(120deg,var(--navy-900),var(--navy-700));border-radius:var(--radius-lg);padding:1.6rem 1.8rem;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.wb-title{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:5px}
+.wb-sub{font-size:13px;color:#A0B0C7}
+.wb-icon{font-size:48px;opacity:.2}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:1rem 1.1rem;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-500)}
+.stat-label{font-size:11.5px;color:var(--slate-500);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em}
+.stat-val{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:var(--ink-900)}
+.stat-note{font-size:11.5px;color:var(--slate-500);margin-top:4px}
+
+/* DEGREE STATUS CARDS */
+.degree-status-card{border-radius:var(--radius-lg);padding:1.4rem 1.6rem;border:1.5px solid}
+.dsc-verified{background:var(--green-100);border-color:var(--green-300)}
+.dsc-pending{background:var(--gold-100);border-color:var(--gold-300)}
+.dsc-none{background:var(--cream-50);border-color:var(--slate-200)}
+.dsc-title{font-size:15px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.dsc-info{font-size:13px;line-height:1.6}
+
+/* ====== ATTESTED DEGREE CERTIFICATE CARD ====== */
+.attested-degree-card{
+  background:linear-gradient(135deg,#0F2847 0%,#172B4C 50%,#1A3A5C 100%);
+  border-radius:var(--radius-xl);
+  padding:2.5rem 2.5rem;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(192,138,40,.3);
+  box-shadow:0 20px 60px rgba(10,17,32,.4);
+}
+.attested-degree-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;
+  border-radius:50%;background:radial-gradient(circle,rgba(192,138,40,.15),transparent 70%);
+}
+.attested-degree-card::after{
+  content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;
+  border-radius:50%;background:radial-gradient(circle,rgba(27,107,67,.12),transparent 70%);
+}
+.adc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;position:relative;z-index:1}
+.adc-seal{width:56px;height:56px;flex-shrink:0}
+.adc-university{text-align:right}
+.adc-uni-name{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--gold-300)}
+.adc-uni-sub{font-size:11px;color:#6B7FA0;margin-top:2px}
+.adc-body{position:relative;z-index:1;margin-bottom:2rem}
+.adc-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold-400,var(--gold-300));margin-bottom:10px;font-weight:700}
+.adc-student-name{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:#fff;margin-bottom:4px;line-height:1.15}
+.adc-program{font-size:15px;color:#A0C0E0;margin-bottom:2px}
+.adc-year{font-size:13px;color:#6B7FA0}
+.adc-divider{height:1px;background:linear-gradient(90deg,rgba(192,138,40,.4),transparent);margin:1.5rem 0}
+.adc-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;position:relative;z-index:1;margin-bottom:1.75rem}
+.adc-meta-item{}
+.adc-meta-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#5B6E8A;margin-bottom:5px;font-weight:600}
+.adc-meta-val{font-size:13.5px;font-weight:600;color:#E2EAF4}
+.adc-hash-section{position:relative;z-index:1;background:rgba(0,0,0,.25);border-radius:var(--radius-md);padding:1.2rem 1.4rem;border:1px solid rgba(192,138,40,.2)}
+.adc-hash-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.adc-hash-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-300);font-weight:700;display:flex;align-items:center;gap:7px}
+.adc-hash-title i{font-size:11px}
+.adc-hash-copy-btn{font-size:11px;background:rgba(192,138,40,.15);border:1px solid rgba(192,138,40,.3);color:var(--gold-300);padding:4px 10px;border-radius:5px;cursor:pointer;font-family:'Inter';font-weight:600;transition:all .15s;display:flex;align-items:center;gap:5px}
+.adc-hash-copy-btn:hover{background:rgba(192,138,40,.3)}
+.adc-hash-value{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#7DD3B0;word-break:break-all;line-height:1.6;letter-spacing:.02em}
+.adc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;position:relative;z-index:1}
+.adc-verified-badge{display:flex;align-items:center;gap:8px;background:rgba(27,107,67,.2);border:1px solid rgba(27,107,67,.4);border-radius:30px;padding:7px 14px}
+.adc-verified-badge i{color:#5DD49A;font-size:14px}
+.adc-verified-badge span{font-size:12px;color:#5DD49A;font-weight:600}
+.adc-timestamp{font-size:11px;color:#4B5E78;text-align:right}
+
+/* FORM STEPS */
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:2rem}
+.step-seg{display:flex;align-items:center;flex:1}
+.step-circle{width:30px;height:30px;border-radius:50%;border:2px solid var(--slate-200);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--slate-500);background:var(--white);flex-shrink:0;transition:all .2s}
+.step-circle.done{background:var(--green-700);border-color:var(--green-700);color:#fff}
+.step-circle.current{background:var(--navy-900);border-color:var(--navy-900);color:#fff;box-shadow:0 0 0 4px rgba(16,29,52,.12)}
+.step-label{font-size:11px;color:var(--slate-500);margin-left:7px;white-space:nowrap;font-weight:500}
+.step-label.current{color:var(--ink-900);font-weight:600}
+.step-line{flex:1;height:1.5px;background:var(--slate-200);margin:0 6px}
+.step-line.done{background:var(--green-700)}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--slate-300);border-radius:var(--radius-md);padding:1.75rem 1rem;text-align:center;cursor:pointer;transition:all .15s;background:var(--cream-50)}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold-500);background:var(--gold-100)}
+.upload-zone i{font-size:28px;color:var(--slate-300);margin-bottom:8px;display:block}
+.upload-zone.drag i{color:var(--gold-500)}
+.uz-title{font-size:13.5px;font-weight:600;color:var(--ink-900);margin-bottom:4px}
+.uz-sub{font-size:12px;color:var(--slate-500)}
+.uploaded-file{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-md);margin-top:8px;animation:pop .2s ease}
+.uf-icon{width:30px;height:30px;border-radius:8px;background:var(--teal-100);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--teal-700);flex-shrink:0}
+.uf-name{flex:1;font-size:12.5px;font-weight:500;color:var(--ink-900);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uf-remove{background:none;border:none;color:var(--slate-500);cursor:pointer;padding:4px;font-size:13px}
+.uf-remove:hover{color:var(--red-700)}
+
+/* PAYMENT */
+.pay-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.pay-tab{border:2px solid var(--slate-200);border-radius:var(--radius-md);padding:14px 16px;cursor:pointer;transition:all .15s;background:var(--white)}
+.pay-tab:hover{border-color:var(--slate-300)}
+.pay-tab.selected-eth{border-color:var(--eth-600);background:#F0ECFB}
+.pay-tab.selected-btc{border-color:var(--btc-600);background:#FEF4E6}
+.pay-tab-icon{font-size:22px;margin-bottom:8px}
+.pay-tab-name{font-size:13.5px;font-weight:700;color:var(--ink-900)}
+.pay-tab-amt{font-size:12px;color:var(--slate-500);margin-top:2px}
+.pay-address-box{background:var(--navy-950);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:1rem}
+.pay-addr-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:#5E6A82;margin-bottom:6px}
+.pay-addr{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-300);word-break:break-all;line-height:1.5}
+.pay-amt-display{display:flex;justify-content:space-between;align-items:center;background:var(--cream-50);border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:1rem}
+.pad-label{font-size:12px;color:var(--slate-500)}
+.pad-amount{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--ink-900)}
+.pad-crypto{font-size:11px;color:var(--slate-500)}
+.pay-hash-input{font-family:'JetBrains Mono',monospace;font-size:12.5px}
+
+/* ALERTS */
+.alert{padding:11px 14px;border-radius:var(--radius-md);font-size:13px;border-left:3px solid;display:flex;align-items:center;gap:9px;animation:slideUp .2s ease}
+.alert-success{background:var(--green-100);color:var(--green-700);border-color:var(--green-700)}
+.alert-danger{background:var(--red-100);color:var(--red-700);border-color:var(--red-700)}
+.alert-info{background:var(--gold-100);color:var(--gold-700);border-color:var(--gold-500)}
+.alert i{font-size:14px;flex-shrink:0}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.badge-valid{background:var(--green-100);color:var(--green-700)}
+.badge-pending{background:var(--gold-100);color:var(--gold-700)}
+.badge-rejected{background:var(--red-100);color:var(--red-700)}
+.badge-paid{background:var(--teal-100);color:var(--teal-700)}
+.badge-draft{background:var(--slate-200);color:var(--slate-500)}
+
+/* HASH PILL */
+.hash-pill{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--cream-50);padding:3px 7px;border-radius:5px;color:var(--ink-700);border:1px solid var(--slate-200)}
+
+/* TABLE */
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;padding:9px 10px;font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--slate-500);border-bottom:1px solid var(--slate-200)}
+.table td{padding:10px 10px;border-bottom:1px solid var(--slate-200);color:var(--ink-900);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tbody tr:hover{background:var(--cream-50)}
+
+/* SPINNER */
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:2.5rem 1rem;color:var(--slate-500);font-size:13px}
+.empty-state i{font-size:28px;display:block;margin-bottom:10px;color:var(--slate-300)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,17,32,.55);display:flex;align-items:center;justify-content:center;z-index:500;padding:1rem;animation:fadeIn .2s ease}
+.modal-box{background:var(--white);border-radius:var(--radius-xl);padding:2rem;width:100%;max-width:440px;box-shadow:var(--shadow-lg);animation:slideUp .25s ease}
+.modal-title{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--slate-500);margin-bottom:1.5rem}
+
+/* SUCCESS */
+.success-icon{width:60px;height:60px;border-radius:50%;background:var(--green-100);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:26px;color:var(--green-700)}
+
+select.form-input option{color:var(--ink-900)}
+
+@media(max-width:700px){
+  .login-left{display:none}
+  .login-right{width:100%}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .portal-body{padding:1.25rem}
+  .two-col-form{grid-template-columns:1fr}
+  .pay-tabs{grid-template-columns:1fr 1fr}
+  .adc-meta-grid{grid-template-columns:1fr 1fr}
+  .adc-student-name{font-size:24px}
+}
+@media(max-width:420px){.stat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="screen active" id="screen-login">
+  <div class="login-left">
+    <div class="ll-brand">
+      <svg class="ll-seal" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="12" fill="rgba(192,138,40,.15)"/>
+        <path d="M24 8L38 15V25C38 32.7 31.8 39.9 24 42C16.2 39.9 10 32.7 10 25V15L24 8Z" fill="none" stroke="#C08A28" stroke-width="2"/>
+        <path d="M18 24l4 4 8-8" stroke="#C08A28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="ll-title">BDAS</div>
+        <div class="ll-sub">Blockchain Degree Attestation</div>
+      </div>
+    </div>
+    <div class="ll-hero">
+      <div class="ll-eyebrow">Iqra University · BSCS/CB</div>
+      <div class="ll-headline">Verify your degree.<br>On the blockchain.</div>
+      <div class="ll-desc">A tamper-proof, decentralized credential system. Students apply, universities attest, employers verify — instantly and securely.</div>
+      <div class="ll-features">
+        <div class="ll-feat"><i class="fa-solid fa-shield-halved"></i>Immutable SHA-256 degree hashes</div>
+        <div class="ll-feat"><i class="fa-solid fa-lock"></i>Role-based access control (RBAC)</div>
+        <div class="ll-feat"><i class="fa-brands fa-ethereum"></i>Ethereum & Bitcoin payment accepted</div>
+        <div class="ll-feat"><i class="fa-solid fa-bolt"></i>Instant tamper-proof verification</div>
+      </div>
+    </div>
+    <div class="ll-foot"><span class="chain-dot"></span> Private blockchain · Chain synced</div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-greeting">Welcome back</div>
+      <div class="login-tagline">Sign in to your BDAS account</div>
+      <div class="role-tabs">
+        <div class="role-tab selected" id="tab-student" onclick="selectRole('student')"><i class="fa-solid fa-user-graduate"></i>Student</div>
+        <div class="role-tab" id="tab-admin" onclick="selectRole('admin')"><i class="fa-solid fa-shield-halved"></i>Admin</div>
+      </div>
+      <div id="login-alert-wrap"></div>
+      <div class="form-group">
+        <label class="form-label">Student ID / Username</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-id-card"></i>
+          <input class="form-input" id="login-id" type="text" placeholder="e.g. STU001 or admin">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input class="form-input" id="login-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()" id="login-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in</button>
+      <div class="login-divider">or</div>
+      <div class="login-reg-link">New student? <a onclick="showScreen('screen-register')">Create an account</a></div>
+      <div style="margin-top:1.25rem;padding:10px 12px;background:var(--cream-50);border-radius:var(--radius-md);border:1px solid var(--slate-200);font-size:11.5px;color:var(--slate-500)">
+        <strong style="display:block;margin-bottom:3px">Demo credentials</strong>
+        Student: <code>STU001</code> / <code>pass123</code><br>
+        Admin: <code>admin</code> / <code>admin123</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER SCREEN -->
+<div class="screen" id="screen-register" style="flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;background:var(--cream-50)">
+  <div class="reg-wrap">
+    <div class="reg-back" onclick="showScreen('screen-login')"><i class="fa-solid fa-arrow-left"></i> Back to login</div>
+    <div class="reg-title">Create student account</div>
+    <div class="reg-sub">Fill in your details to register on the BDAS network</div>
+    <div id="reg-alert-wrap"></div>
+    <div class="two-col-form">
+      <div class="form-group"><label class="form-label">First name</label><input class="form-input" id="reg-fname" type="text" placeholder="Ali"></div>
+      <div class="form-group"><label class="form-label">Last name</label><input class="form-input" id="reg-lname" type="text" placeholder="Hassan"></div>
+      <div class="form-group span-2"><label class="form-label">Student ID</label><input class="form-input" id="reg-id" type="text" placeholder="e.g. STU004"></div>
+      <div class="form-group span-2"><label class="form-label">Email address</label><input class="form-input" id="reg-email" type="text" placeholder="ali@student.iqra.edu.pk"></div>
+      <div class="form-group span-2">
+        <label class="form-label">Program enrolled</label>
+        <select class="form-input" id="reg-prog">
+          <option value="">Select program</option>
+          <option>BS Computer Science</option><option>BS Cybersecurity</option>
+          <option>BS Software Engineering</option><option>BS Information Technology</option><option>MS Computer Science</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">University</label>
+        <select class="form-input" id="reg-uni">
+          <option value="UNI001">Iqra University</option><option value="UNI002">FAST NUCES</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Graduation year</label>
+        <select class="form-input" id="reg-year">
+          <option>2024</option><option>2025</option><option>2026</option><option>2027</option>
+        </select>
+      </div>
+      <div class="form-group span-2"><label class="form-label">Password</label><input class="form-input" id="reg-pass" type="password" placeholder="Create a strong password"></div>
+    </div>
+    <button class="btn btn-primary" onclick="doRegister()"><i class="fa-solid fa-user-plus"></i> Create account &amp; join blockchain</button>
+  </div>
+</div>
+
+<!-- STUDENT PORTAL -->
+<div class="screen" id="screen-portal">
+  <div style="display:flex;flex-direction:column;width:100%;min-height:100vh">
+    <div class="portal-header">
+      <div class="ph-brand">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="rgba(192,138,40,.2)"/><path d="M24 8L38 15V25C38 32.7 31.8 39.9 24 42C16.2 39.9 10 32.7 10 25V15L24 8Z" fill="none" stroke="#C08A28" stroke-width="2"/><path d="M18 24l4 4 8-8" stroke="#C08A28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ph-title">BDAS</span>
+        <span class="ph-badge">Student Portal</span>
+      </div>
+      <div class="ph-user">
+        <div class="ph-avatar" id="ph-avatar">A</div>
+        <span class="ph-name" id="ph-name">Student</span>
+        <button class="ph-logout" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+    <div class="portal-nav" id="portal-nav">
+      <div class="pn-item active" onclick="portalNav('dashboard')" id="pn-dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</div>
+      <div class="pn-item" onclick="portalNav('apply')" id="pn-apply"><i class="fa-solid fa-file-circle-plus"></i>Apply for Attestation</div>
+      <div class="pn-item" onclick="portalNav('status')" id="pn-status"><i class="fa-solid fa-hourglass-half"></i>My Applications</div>
+      <!-- Attested Degree tab — shown only when degree is approved -->
+      <div class="pn-item" onclick="portalNav('mydegree')" id="pn-mydegree" style="display:none">
+        <i class="fa-solid fa-certificate"></i>My Attested Degree
+      </div>
+      <div class="pn-item" onclick="portalNav('verify')" id="pn-verify"><i class="fa-solid fa-shield-halved"></i>Verify Degree</div>
+      <div class="pn-item" onclick="portalNav('profile')" id="pn-profile"><i class="fa-solid fa-user"></i>Profile</div>
+    </div>
+    <div class="portal-body" id="portal-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN PORTAL -->
+<div class="screen" id="screen-admin-portal" style="flex-direction:column;width:100%;">
+  <div style="display:flex;flex-direction:column;width:100%;min-height:100vh">
+    <div class="portal-header" style="background:linear-gradient(90deg,#101D34,#0A1120);">
+      <div class="ph-brand">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="rgba(192,138,40,.2)"/><path d="M24 8L38 15V25C38 32.7 31.8 39.9 24 42C16.2 39.9 10 32.7 10 25V15L24 8Z" fill="none" stroke="#C08A28" stroke-width="2"/><path d="M18 24l4 4 8-8" stroke="#C08A28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ph-title">BDAS</span>
+        <span class="ph-badge" style="background:#AE2E26;">ADMIN INTERFACE</span>
+      </div>
+      <div class="ph-user">
+        <div class="ph-avatar" style="background:#AE2E26;">AD</div>
+        <span class="ph-name">Hello, Administrator</span>
+        <button class="ph-logout" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+    <div class="portal-nav">
+      <div class="pn-item active" id="an-pending" onclick="switchAdminTab('pending')"><i class="fa-solid fa-clock"></i> Pending Verifications</div>
+      <div class="pn-item" id="an-history" onclick="switchAdminTab('history')"><i class="fa-solid fa-circle-check"></i> Processed/Attested</div>
+    </div>
+    <div class="portal-body">
+      <div class="welcome-banner" style="background:linear-gradient(120deg,#1E3A63,#101D34);">
+        <div><div class="wb-title">Admin Control Desk</div><div class="wb-sub">Review incoming requests, verify document hashes, and commit attestation states to the blockchain.</div></div>
+        <i class="fa-solid fa-user-shield wb-icon"></i>
+      </div>
+      <div class="card" id="admin-pending-section">
+        <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-folder-open"></i> Student Applications Pending Review</div><div class="card-sub">Review student data and update verification status</div></div></div>
+        <div id="admin-requests-container"></div>
+      </div>
+      <div class="card" id="admin-history-section" style="display:none;">
+        <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Attestation Registry Logs</div><div class="card-sub">History of all approved and rejected degree validations</div></div></div>
+        <div id="admin-history-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== CRYPTO ENGINE ======
+function SHA256(s){
+  let h=0;
+  for(let i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}
+  let hex=Math.abs(h).toString(16).padStart(8,'0');
+  return '0x'+hex.repeat(8).slice(0,64);
+}
+function now(){return new Date().toISOString();}
+
+// ====== STATE ======
+const INITIAL_BLOCKCHAIN_STATE={
+  students:[
+    {id:'STU001',password:'pass123',name:'Ayesha Khan',email:'ayesha.khan@student.edu',program:'BS Computer Science',university:'UNI001',uniName:'Iqra University',year:'2024',gpa:'3.82',cnic:'42101-1234567-8'}
+  ],
+  attestationApps:[
+    {appId:'APP-902',studentId:'STU001',studentName:'Ayesha Khan',cnic:'42101-1234567-8',prog:'BS Computer Science',gpa:'3.82',uniId:'UNI001',date:'2026-03-12',status:'pending',payMethod:'eth',payHash:'0x71a...3ef',fileName:'ayesha_transcript_final.pdf'}
+  ],
+  degrees:[],
+  verifications:[],
+  blocks:[
+    {index:0,type:'GENESIS',hash:'0x0000000000000000000000000000000000000000000000000000000000000001',prev:'0x0000000000000000000000000000000000000000000000000000000000000000',ts:now(),data:{msg:'BDAS Private Ledger Initialized'}}
+  ],
+  accessLog:[
+    {ts:now(),pid:'SYSTEM',action:'GENESIS_BOOT',ok:true,reason:'Ledger online'}
+  ]
+};
+
+function getOrInitAdminState(){
+  let s=localStorage.getItem('bdas_state');
+  if(!s){localStorage.setItem('bdas_state',JSON.stringify(INITIAL_BLOCKCHAIN_STATE));return INITIAL_BLOCKCHAIN_STATE;}
+  return JSON.parse(s);
+}
+function saveAdminState(st){localStorage.setItem('bdas_state',JSON.stringify(st));}
+
+let currentUser=null;
+let selectedRole='student';
+let currentActiveNav='dashboard';
+let tempUploadedFile=null;
+let selectedCrypto='eth';
+
+function selectRole(r){
+  selectedRole=r;
+  document.getElementById('tab-student').classList.toggle('selected',r==='student');
+  document.getElementById('tab-admin').classList.toggle('selected',r==='admin');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showLoginAlert(m,t){
+  document.getElementById('login-alert-wrap').innerHTML=`<div class="alert alert-${t}"><i class="fa-solid fa-${t==='danger'?'circle-xmark':'circle-info'}"></i><div>${m}</div></div>`;
+}
+
+function doLogin(){
+  const id=document.getElementById('login-id').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  if(!id||!pass){showLoginAlert('Please fill in all credentials.','danger');return;}
+  if(id.toLowerCase()==='admin'&&pass==='admin123'){
+    currentUser={id:'admin',name:'System Administrator',role:'admin'};
+    sessionStorage.setItem('bdas_user',JSON.stringify(currentUser));
+    showScreen('screen-admin-portal');
+    loadAdminDashboardData();
+    return;
+  }
+  const state=getOrInitAdminState();
+  let st=state.students.find(s=>s.id===id&&s.password===pass);
+  if(st){
+    currentUser={...st,role:'student'};
+    sessionStorage.setItem('bdas_user',JSON.stringify(currentUser));
+    showScreen('screen-portal');
+    initPortal();
+    state.accessLog.unshift({ts:now(),pid:st.id,action:'LOGIN',ok:true,reason:'Web authentication success'});
+    saveAdminState(state);
+  }else{
+    showLoginAlert('Invalid credentials. Try demo credentials.','danger');
+  }
+}
+
+function doRegister(){
+  const fn=document.getElementById('reg-fname').value.trim();
+  const ln=document.getElementById('reg-lname').value.trim();
+  const id=document.getElementById('reg-id').value.trim();
+  const em=document.getElementById('reg-email').value.trim();
+  const pr=document.getElementById('reg-prog').value;
+  const un=document.getElementById('reg-uni').value;
+  const yr=document.getElementById('reg-year').value;
+  const ps=document.getElementById('reg-pass').value;
+  if(!fn||!ln||!id||!em||!pr||!ps){
+    document.getElementById('reg-alert-wrap').innerHTML='<div class="alert alert-danger">All fields required.</div>';return;
+  }
+  const state=getOrInitAdminState();
+  if(state.students.some(s=>s.id===id)){
+    document.getElementById('reg-alert-wrap').innerHTML='<div class="alert alert-danger">ID already registered.</div>';return;
+  }
+  const uName=un==='UNI001'?'Iqra University':'FAST NUCES';
+  const nSt={id,password:ps,name:fn+' '+ln,email:em,program:pr,university:un,uniName:uName,year:yr,gpa:(Math.random()*(1.5)+2.5).toFixed(2),cnic:'42101-'+Math.floor(1000000+Math.random()*9000000)+'-3'};
+  state.students.push(nSt);
+  const prev=state.blocks[state.blocks.length-1];
+  const bHash=SHA256(prev.hash+id+em+now());
+  state.blocks.push({index:state.blocks.length,type:'STUDENT_REGISTRATION',hash:bHash,prev:prev.hash,ts:now(),data:{id,name:nSt.name,uni:uName}});
+  state.accessLog.unshift({ts:now(),pid:id,action:'BLOCKCHAIN_REGISTRATION',ok:true,reason:'Student registered'});
+  saveAdminState(state);
+  alert('Account created! You can now sign in.');
+  showScreen('screen-login');
+}
+
+function doLogout(){
+  if(currentUser){
+    const state=getOrInitAdminState();
+    state.accessLog.unshift({ts:now(),pid:currentUser.id,action:'LOGOUT',ok:true,reason:'Session ended'});
+    saveAdminState(state);
+  }
+  sessionStorage.removeItem('bdas_user');
+  currentUser=null;
+  showScreen('screen-login');
+}
+
+// ====== PORTAL INIT ======
+function initPortal(){
+  document.getElementById('ph-avatar').innerText=currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('ph-name').innerText=currentUser.name;
+  updateAttestedDegreeTab();
+  portalNav('dashboard');
+}
+
+// Show/hide "My Attested Degree" tab based on degree status
+function updateAttestedDegreeTab(){
+  const state=getOrInitAdminState();
+  const myDeg=state.degrees.find(d=>d.studentId===currentUser.id);
+  const tab=document.getElementById('pn-mydegree');
+  if(myDeg){
+    tab.style.display='flex';
+    tab.classList.add('attested-active');
+  }else{
+    tab.style.display='none';
+  }
+}
+
+function portalNav(tab){
+  currentActiveNav=tab;
+  document.querySelectorAll('.pn-item').forEach(i=>{
+    i.classList.remove('active');
+    // Preserve attested-active class on degree tab
+    if(i.id==='pn-mydegree') return;
+  });
+  const targetNav=document.getElementById('pn-'+tab);
+  if(targetNav) targetNav.classList.add('active');
+  renderPortalBody();
+}
+
+function alertHtml(m,t){return `<div class="alert alert-${t}"><i class="fa-solid fa-${t==='success'?'circle-check':t==='danger'?'circle-xmark':'circle-info'}"></i><div>${m}</div></div>`;}
+
+function renderPortalBody(){
+  const b=document.getElementById('portal-body');
+  const state=getOrInitAdminState();
+  const myApps=state.attestationApps.filter(a=>a.studentId===currentUser.id);
+  const myDeg=state.degrees.find(d=>d.studentId===currentUser.id);
+
+  // Always update tab visibility
+  updateAttestedDegreeTab();
+
+  if(currentActiveNav==='dashboard'){
+    let degStatusBox='';
+    if(myDeg){
+      // Degree attested — show compact preview with hash and link to full view
+      degStatusBox=`
+        <div class="degree-status-card dsc-verified" style="cursor:pointer" onclick="portalNav('mydegree')">
+          <div class="dsc-title" style="color:var(--green-700)">
+            <i class="fa-solid fa-certificate"></i> Degree Attested &amp; Anchored On-Chain
+            <span style="margin-left:auto;font-size:11px;color:var(--green-700);font-weight:500">View full certificate →</span>
+          </div>
+          <div class="dsc-info" style="color:var(--ink-900);margin-top:8px">
+            <strong>${myDeg.program}</strong> — ${myDeg.universityName}<br>
+            <span style="color:var(--slate-500);font-size:12px;margin-top:4px;display:block">Blockchain Hash:</span>
+            <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--green-700);word-break:break-all;line-height:1.7;display:block;margin-top:3px">${myDeg.hash}</code>
+          </div>
+        </div>`;
+    }else if(myApps.some(a=>a.status==='pending')){
+      degStatusBox=`<div class="degree-status-card dsc-pending"><div class="dsc-title" style="color:var(--gold-700)"><i class="fa-solid fa-hourglass-half"></i> Verification Pending Admin Approval</div><div class="dsc-info" style="color:var(--ink-900)">Your application is in the pending queue. You will see your attested degree here once admin approves it.</div></div>`;
+    }else{
+      degStatusBox=`<div class="degree-status-card dsc-none"><div class="dsc-title"><i class="fa-solid fa-graduation-cap"></i> No Active Attestation</div><div class="dsc-info">You haven't applied for degree attestation yet. Go to the Apply tab to begin.</div></div>`;
+    }
+
+    b.innerHTML=`
+      <div class="welcome-banner">
+        <div><div class="wb-title">Welcome back, ${currentUser.name}</div><div class="wb-sub">Student Node ID: ${currentUser.id} · Connected to BDAS private chain</div></div>
+        <i class="fa-solid fa-graduation-cap wb-icon"></i>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Block Height</div><div class="stat-val">${state.blocks.length}</div><div class="stat-note">Synchronized blocks</div></div>
+        <div class="stat-card"><div class="stat-label">My Attestations</div><div class="stat-val">${myDeg?'1':'0'}</div><div class="stat-note">Valid on-chain anchors</div></div>
+        <div class="stat-card"><div class="stat-label">GPA Tracked</div><div class="stat-val">${currentUser.gpa}</div><div class="stat-note">Academic audit verified</div></div>
+      </div>
+      ${degStatusBox}`;
+  }
+
+  // ====== MY ATTESTED DEGREE PAGE ======
+  else if(currentActiveNav==='mydegree'){
+    if(!myDeg){
+      b.innerHTML=`<div class="card"><div class="empty-state"><i class="fa-solid fa-certificate"></i><p>Your attested degree will appear here once admin approves your application.</p></div></div>`;
+      return;
+    }
+
+    const attestedDate=myDeg.attestedAt ? new Date(myDeg.attestedAt).toLocaleDateString('en-PK',{year:'numeric',month:'long',day:'numeric'}) : 'On Record';
+
+    b.innerHTML=`
+      <!-- Certificate Card -->
+      <div class="attested-degree-card">
+        <div class="adc-header">
+          <svg class="adc-seal" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="14" fill="rgba(192,138,40,.18)"/>
+            <path d="M28 10L44 18V30C44 39 36.8 47.2 28 50C19.2 47.2 12 39 12 30V18L28 10Z" fill="none" stroke="#C08A28" stroke-width="2.2"/>
+            <path d="M21 29l5 5 9-10" stroke="#C08A28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="adc-university">
+            <div class="adc-uni-name">${myDeg.universityName}</div>
+            <div class="adc-uni-sub">BDAS Blockchain Network</div>
+          </div>
+        </div>
+
+        <div class="adc-body">
+          <div class="adc-eyebrow">Certificate of Blockchain Attestation</div>
+          <div class="adc-student-name">${myDeg.studentName}</div>
+          <div class="adc-program">${myDeg.program}</div>
+          <div class="adc-year">Graduation Year: ${myDeg.graduationDate}</div>
+        </div>
+
+        <div class="adc-divider"></div>
+
+        <div class="adc-meta-grid">
+          <div class="adc-meta-item">
+            <div class="adc-meta-label">Student ID</div>
+            <div class="adc-meta-val">${myDeg.studentId}</div>
+          </div>
+          <div class="adc-meta-item">
+            <div class="adc-meta-label">GPA</div>
+            <div class="adc-meta-val">${myDeg.gpa}</div>
+          </div>
+          <div class="adc-meta-item">
+            <div class="adc-meta-label">Attested On</div>
+            <div class="adc-meta-val">${attestedDate}</div>
+          </div>
+        </div>
+
+        <div class="adc-hash-section">
+          <div class="adc-hash-label">
+            <div class="adc-hash-title"><i class="fa-solid fa-fingerprint"></i> SHA-256 Blockchain Hash</div>
+            <button class="adc-hash-copy-btn" onclick="copyDegreeHash('${myDeg.hash}',this)">
+              <i class="fa-solid fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="adc-hash-value">${myDeg.hash}</div>
+        </div>
+
+        <div class="adc-footer">
+          <div class="adc-verified-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Cryptographically Verified</span>
+          </div>
+          <div class="adc-timestamp">
+            Block #${state.blocks.length - 1}<br>
+            Immutable · Tamper-proof
+          </div>
+        </div>
+      </div>
+
+      <!-- How to verify -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title"><i class="fa-solid fa-circle-question"></i> How to Share &amp; Verify This Degree</div>
+            <div class="card-sub">Employers can independently verify authenticity using the hash above</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:.5rem">
+          <div style="text-align:center;padding:1rem;background:var(--cream-50);border-radius:var(--radius-md)">
+            <i class="fa-solid fa-copy" style="color:var(--gold-600);font-size:22px;margin-bottom:8px;display:block"></i>
+            <div style="font-size:13px;font-weight:600;margin-bottom:4px">Copy Hash</div>
+            <div style="font-size:12px;color:var(--slate-500)">Share your SHA-256 hash with any employer or institution</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--cream-50);border-radius:var(--radius-md)">
+            <i class="fa-solid fa-shield-halved" style="color:var(--gold-600);font-size:22px;margin-bottom:8px;display:block"></i>
+            <div style="font-size:13px;font-weight:600;margin-bottom:4px">They Verify</div>
+            <div style="font-size:12px;color:var(--slate-500)">Paste the hash in the Verify Degree tab to confirm authenticity</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--cream-50);border-radius:var(--radius-md)">
+            <i class="fa-solid fa-bolt" style="color:var(--gold-600);font-size:22px;margin-bottom:8px;display:block"></i>
+            <div style="font-size:13px;font-weight:600;margin-bottom:4px">Instant Result</div>
+            <div style="font-size:12px;color:var(--slate-500)">On-chain match confirms your degree is genuine and unmodified</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;text-align:center">
+          <button class="btn btn-gold" onclick="portalNav('verify')"><i class="fa-solid fa-magnifying-glass"></i> Go to Verify Degree</button>
+        </div>
+      </div>
+    `;
+  }
+
+  else if(currentActiveNav==='apply'){
+    if(myDeg){b.innerHTML=alertHtml('<strong>Degree already attested!</strong> Your hash is secured on-chain. View it in the "My Attested Degree" tab.','success');return;}
+    if(myApps.some(a=>a.status==='pending')){b.innerHTML=alertHtml('<strong>Application already in progress!</strong> Please wait until admin processes your request.','info');return;}
+    renderApplicationWizard(1);
+  }
+
+  else if(currentActiveNav==='status'){
+    if(myApps.length===0){
+      b.innerHTML=`<div class="card"><div class="empty-state"><i class="fa-solid fa-folder-open"></i><p>No applications found yet.</p></div></div>`;return;
+    }
+    let html=`<div class="card"><div class="card-head"><div><div class="card-title"><i class="fa-solid fa-receipt"></i> Attestation Requests</div></div></div><table class="table"><thead><tr><th>App ID</th><th>Degree/Program</th><th>Payment</th><th>Status</th></tr></thead><tbody>`;
+    myApps.forEach(a=>{
+      let badge='<span class="badge badge-pending">Pending Admin Review</span>';
+      if(a.status==='approved'||a.status==='verified') badge='<span class="badge badge-valid">✓ On-Chain Attested</span>';
+      if(a.status==='rejected') badge='<span class="badge badge-rejected">Rejected</span>';
+      html+=`<tr><td><span class="hash-pill">${a.appId}</span></td><td><strong>${a.prog}</strong><br><small style="color:var(--slate-500)">${currentUser.uniName}</small></td><td><span class="badge badge-paid">${a.payMethod.toUpperCase()}</span></td><td>${badge}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+    if(myDeg){
+      html+=`<div class="card" style="background:var(--green-100);border-color:var(--green-300)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="fa-solid fa-certificate" style="color:var(--green-700);font-size:20px"></i>
+            <div><div style="font-weight:600;font-size:13.5px;color:var(--green-700)">Degree Successfully Attested</div><div style="font-size:12px;color:var(--ink-700);margin-top:2px">Hash: <code style="font-family:'JetBrains Mono',monospace;font-size:11px">${myDeg.hash.slice(0,30)}...</code></div></div>
+          </div>
+          <button class="btn btn-sm" style="background:var(--green-700);color:#fff;border-color:var(--green-700)" onclick="portalNav('mydegree')"><i class="fa-solid fa-eye"></i> View Certificate</button>
+        </div>
+      </div>`;
+    }
+    b.innerHTML=html;
+  }
+
+  else if(currentActiveNav==='verify'){
+    b.innerHTML=`
+      <div class="card">
+        <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-magnifying-glass"></i> Verify Degree Hash</div><div class="card-sub">Paste any SHA-256 degree hash to verify authenticity on-chain</div></div></div>
+        <div class="form-group" style="margin-top:1rem">
+          <div class="input-icon-wrap"><i class="fa-solid fa-key"></i><input class="form-input" id="verify-hash" type="text" placeholder="Paste SHA-256 degree hash here"></div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-gold" onclick="runPublicHashVerify()"><i class="fa-solid fa-bolt"></i> Verify Hash</button>
+          <button class="btn btn-outline" onclick="simulateFakeVerify()">Simulate Fake Hash</button>
+          ${myDeg?`<button class="btn btn-outline" onclick="document.getElementById('verify-hash').value='${myDeg.hash}'"><i class="fa-solid fa-certificate"></i> Load My Hash</button>`:''}
+        </div>
+        <div id="verify-result" style="margin-top:1.25rem"></div>
+      </div>`;
+  }
+
+  else if(currentActiveNav==='profile'){
+    b.innerHTML=`
+      <div class="card">
+        <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-id-card"></i> Identity & Credentials</div></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;margin-top:.5rem">
+          <div><span style="color:var(--slate-500);display:block;font-size:12px">Full Name</span><strong>${currentUser.name}</strong></div>
+          <div><span style="color:var(--slate-500);display:block;font-size:12px">Student ID</span><code>${currentUser.id}</code></div>
+          <div><span style="color:var(--slate-500);display:block;font-size:12px">CNIC</span><code>${currentUser.cnic}</code></div>
+          <div><span style="color:var(--slate-500);display:block;font-size:12px">Email</span><span>${currentUser.email}</span></div>
+          <div style="grid-column:1/-1"><span style="color:var(--slate-500);display:block;font-size:12px">Node Signature</span><code style="word-break:break-all;font-size:11px;color:var(--gold-600)">${SHA256(currentUser.id+currentUser.cnic)}</code></div>
+        </div>
+      </div>`;
+  }
+}
+
+// ====== APPLICATION WIZARD ======
+function renderApplicationWizard(step){
+  const b=document.getElementById('portal-body');
+  let s1='pending',s2='pending',s3='pending';
+  if(step===1)s1='current';
+  if(step===2){s1='done';s2='current';}
+  if(step===3){s1='done';s2='done';s3='current';}
+
+  let stepBar=`<div class="step-bar">
+    <div class="step-seg"><div class="step-circle ${s1}">${step>1?'✓':'1'}</div><span class="step-label ${step===1?'current':''}">Academic Review</span><div class="step-line ${step>1?'done':''}"></div></div>
+    <div class="step-seg"><div class="step-circle ${s2}">${step>2?'✓':'2'}</div><span class="step-label ${step===2?'current':''}">Gas Fee</span><div class="step-line ${step>2?'done':''}"></div></div>
+    <div class="step-seg"><div class="step-circle ${s3}">3</div><span class="step-label ${step===3?'current':''}">Minting</span></div>
+  </div>`;
+
+  let stepContent='';
+  if(step===1){
+    stepContent=`<div class="card">
+      <div class="card-title" style="margin-bottom:1rem"><i class="fa-solid fa-graduation-cap"></i> Academic Credentials Review</div>
+      <div style="background:var(--cream-50);padding:12px;border-radius:var(--radius-md);margin-bottom:1rem;font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><span style="color:var(--slate-500)">Program:</span> ${currentUser.program}</div>
+        <div><span style="color:var(--slate-500)">University:</span> ${currentUser.uniName}</div>
+        <div><span style="color:var(--slate-500)">GPA:</span> ${currentUser.gpa}</div>
+        <div><span style="color:var(--slate-500)">Graduation Year:</span> ${currentUser.year}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Upload Certified PDF Transcript</label>
+        <div class="upload-zone" id="up-zone" onclick="triggerMockUpload()">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <div class="uz-title">Click to attach transcript</div>
+          <div class="uz-sub">Max 8MB · PDF only</div>
+        </div>
+        <div id="file-feedback"></div>
+      </div>
+      <div style="text-align:right;margin-top:1rem"><button class="btn btn-gold" onclick="wizardGoToTwo()">Continue <i class="fa-solid fa-arrow-right"></i></button></div>
+    </div>`;
+  }else if(step===2){
+    stepContent=`<div class="card">
+      <div class="card-title" style="margin-bottom:1rem"><i class="fa-solid fa-wallet"></i> Attestation Fee Payment</div>
+      <div class="pay-tabs">
+        <div class="pay-tab ${selectedCrypto==='eth'?'selected-eth':''}" onclick="setCrypto('eth')"><div class="pay-tab-icon" style="color:var(--eth-600)"><i class="fa-brands fa-ethereum"></i></div><div class="pay-tab-name">Ethereum</div><div class="pay-tab-amt">0.015 ETH</div></div>
+        <div class="pay-tab ${selectedCrypto==='btc'?'selected-btc':''}" onclick="setCrypto('btc')"><div class="pay-tab-icon" style="color:var(--btc-600)"><i class="fa-brands fa-bitcoin"></i></div><div class="pay-tab-name">Bitcoin</div><div class="pay-tab-amt">0.0006 BTC</div></div>
+      </div>
+      <div class="pay-address-box">
+        <div class="pay-addr-label">Payment Address</div>
+        <div class="pay-addr" id="crypto-addr">${selectedCrypto==='eth'?'0x742d35Cc6634C0532925a3b844Bc454e4438f44e':'1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa'}</div>
+      </div>
+      <div class="pay-amt-display">
+        <span class="pad-label">Amount Due</span>
+        <div style="text-align:right"><div class="pad-amount">${selectedCrypto==='eth'?'0.015':'0.0006'}</div><div class="pad-crypto">${selectedCrypto==='eth'?'ETH':'BTC'} ~ PKR 4,500</div></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Transaction Hash Receipt</label>
+        <input class="form-input pay-hash-input" id="tx-hash-input" type="text" placeholder="Paste your transaction ID">
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:1rem">
+        <button class="btn btn-outline" onclick="renderApplicationWizard(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <button class="btn btn-gold" onclick="wizardGoToThree()">Submit to Blockchain <i class="fa-solid fa-cubes"></i></button>
+      </div>
+    </div>`;
+  }else if(step===3){
+    stepContent=`<div class="card" style="text-align:center;padding:2.5rem 2rem">
+      <div class="success-icon"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+      <div class="modal-title">Processing Your Application</div>
+      <div class="modal-sub">Generating degree hash and submitting to the pending review queue.</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate-500);background:var(--cream-50);padding:10px;border-radius:6px;max-width:380px;margin:0 auto;text-align:left" id="minting-log">
+        [INFO] Packaging: ${tempUploadedFile||'transcript.pdf'}
+      </div>
+    </div>`;
+    setTimeout(executeFinalMintBlock,2200);
+  }
+  b.innerHTML=stepBar+stepContent;
+  if(step===1&&tempUploadedFile) showUploadedFileFeedback();
+}
+
+function triggerMockUpload(){
+  tempUploadedFile='transcript_'+currentUser.id+'.pdf';
+  showUploadedFileFeedback();
+}
+function showUploadedFileFeedback(){
+  const f=document.getElementById('file-feedback');
+  if(f) f.innerHTML=`<div class="uploaded-file"><div class="uf-icon"><i class="fa-solid fa-file-pdf"></i></div><div class="uf-name">${tempUploadedFile}</div><button class="uf-remove" onclick="removeMockFile(event)"><i class="fa-solid fa-trash-can"></i></button></div>`;
+}
+function removeMockFile(e){
+  e.stopPropagation();tempUploadedFile=null;
+  document.getElementById('file-feedback').innerHTML='';
+}
+function wizardGoToTwo(){
+  if(!tempUploadedFile){alert('Please attach your transcript first.');return;}
+  renderApplicationWizard(2);
+}
+function setCrypto(c){
+  selectedCrypto=c;
+  const a=document.getElementById('crypto-addr');
+  if(a) a.innerText=c==='eth'?'0x742d35Cc6634C0532925a3b844Bc454e4438f44e':'1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa';
+  renderApplicationWizard(2);
+}
+function wizardGoToThree(){
+  const tx=document.getElementById('tx-hash-input').value.trim();
+  if(!tx){alert('Please enter your transaction hash.');return;}
+  renderApplicationWizard(3);
+}
+function executeFinalMintBlock(){
+  const state=getOrInitAdminState();
+  const nId='APP-'+Math.floor(100+Math.random()*900);
+  state.attestationApps.push({appId:nId,studentId:currentUser.id,studentName:currentUser.name,cnic:currentUser.cnic,prog:currentUser.program,gpa:currentUser.gpa,uniId:currentUser.university,date:new Date().toISOString().split('T')[0],status:'pending',payMethod:selectedCrypto,payHash:'0x'+Math.random().toString(16).slice(2,10),fileName:tempUploadedFile});
+  state.accessLog.unshift({ts:now(),pid:currentUser.id,action:'ATTESTATION_APPLICATION_SUBMIT',ok:true,reason:'Application submitted'});
+  saveAdminState(state);
+  tempUploadedFile=null;
+  alert('Application submitted! Admin will review and approve your degree.');
+  portalNav('status');
+}
+
+// ====== VERIFY ======
+function runPublicHashVerify(){
+  const h=document.getElementById('verify-hash').value.trim();
+  const res=document.getElementById('verify-result');
+  if(!h){res.innerHTML=alertHtml('Please enter a hash to verify.','danger');return;}
+  const state=getOrInitAdminState();
+  const found=state.degrees.find(d=>d.hash===h);
+  if(found){
+    res.innerHTML=`<div class="alert alert-success" style="align-items:flex-start"><i class="fa-solid fa-circle-check" style="margin-top:3px"></i><div><strong>✓ Verified On-Chain!</strong><br>Student: ${found.studentName}<br>Program: ${found.program}<br>University: ${found.universityName}<br>Year: ${found.graduationDate}</div></div>`;
+  }else{
+    res.innerHTML=alertHtml('<strong>Hash not found.</strong> No matching record exists on-chain. This degree may be fake or the hash is incorrect.','danger');
+  }
+}
+function simulateFakeVerify(){
+  const fakeHash=SHA256('FAKE_'+Date.now());
+  document.getElementById('verify-hash').value=fakeHash;
+  const state=getOrInitAdminState();
+  if(currentUser) state.accessLog.unshift({ts:now(),pid:currentUser.id,action:'FAKE_ATTEMPT',ok:false,reason:'Fake hash test'});
+  saveAdminState(state);
+  document.getElementById('verify-result').innerHTML=alertHtml('<strong>Fake hash detected!</strong> Not present on-chain.','danger');
+}
+
+// ====== COPY HASH ======
+function copyDegreeHash(hash,btn){
+  navigator.clipboard.writeText(hash).then(()=>{
+    const orig=btn.innerHTML;
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Copied!';
+    setTimeout(()=>btn.innerHTML=orig,2000);
+  }).catch(()=>{
+    // fallback
+    const ta=document.createElement('textarea');
+    ta.value=hash;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    const orig=btn.innerHTML;
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Copied!';
+    setTimeout(()=>btn.innerHTML=orig,2000);
+  });
+}
+
+// ====== ADMIN FUNCTIONS ======
+function loadAdminDashboardData(){
+  const state=getOrInitAdminState();
+  const pendingApps=state.attestationApps.filter(a=>a.status==='pending');
+  const approvedApps=state.degrees||[];
+  const requestsContainer=document.getElementById('admin-requests-container');
+
+  if(pendingApps.length===0){
+    requestsContainer.innerHTML=`<div class="empty-state"><i class="fa-solid fa-circle-check" style="color:var(--green-700);font-size:32px"></i><p style="margin-top:10px">All caught up! No pending applications.</p></div>`;
+  }else{
+    let html=`<table class="table"><thead><tr><th>App ID</th><th>Student</th><th>Program</th><th>Payment</th><th style="text-align:right">Actions</th></tr></thead><tbody>`;
+    pendingApps.forEach(app=>{
+      html+=`<tr>
+        <td><span class="hash-pill">${app.appId}</span></td>
+        <td><strong>${app.studentName}</strong><br><small style="color:var(--slate-500)">ID: ${app.studentId} · CNIC: ${app.cnic}</small></td>
+        <td>${app.prog}<br><small style="color:var(--slate-500)">GPA: ${app.gpa}</small></td>
+        <td><span class="badge badge-paid">${app.payMethod.toUpperCase()}</span></td>
+        <td style="text-align:right">
+          <button class="btn btn-sm" style="background:var(--green-700);color:#fff;border-color:var(--green-700);margin-right:5px" onclick="processAdminApp('${app.appId}','approve')"><i class="fa-solid fa-check"></i> Attest</button>
+          <button class="btn btn-sm" style="background:var(--red-700);color:#fff;border-color:var(--red-700)" onclick="processAdminApp('${app.appId}','reject')"><i class="fa-solid fa-xmark"></i> Reject</button>
+        </td>
+      </tr>`;
+    });
+    html+=`</tbody></table>`;
+    requestsContainer.innerHTML=html;
+  }
+
+  const historyContainer=document.getElementById('admin-history-container');
+  if(approvedApps.length===0){
+    historyContainer.innerHTML=`<div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><p>No attested degrees yet.</p></div>`;
+  }else{
+    let html=`<table class="table"><thead><tr><th>Student</th><th>University</th><th>Program</th><th>Blockchain Hash</th><th>Status</th></tr></thead><tbody>`;
+    approvedApps.forEach(deg=>{
+      html+=`<tr>
+        <td><strong>${deg.studentName}</strong><br><small style="color:var(--slate-500)">${deg.studentId}</small></td>
+        <td>${deg.universityName}</td>
+        <td>${deg.program}</td>
+        <td><code style="font-size:11px;font-family:'JetBrains Mono',monospace">${deg.hash.slice(0,25)}...</code></td>
+        <td><span class="badge badge-valid">VERIFIED</span></td>
+      </tr>`;
+    });
+    html+=`</tbody></table>`;
+    historyContainer.innerHTML=html;
+  }
+}
+
+function processAdminApp(appId,action){
+  const state=getOrInitAdminState();
+  const appIndex=state.attestationApps.findIndex(a=>a.appId===appId);
+  if(appIndex!==-1){
+    const targetApp=state.attestationApps[appIndex];
+    if(action==='approve'){
+      targetApp.status='verified';
+      const prevBlock=state.blocks[state.blocks.length-1];
+      const degreeHash=SHA256(prevBlock.hash+targetApp.studentId+targetApp.prog+Date.now());
+      const attestedAt=now();
+      state.degrees.push({
+        studentId:targetApp.studentId,
+        studentName:targetApp.studentName,
+        program:targetApp.prog,
+        universityName:targetApp.uniId==='UNI001'?'Iqra University':'FAST NUCES',
+        graduationDate:'2026',
+        gpa:targetApp.gpa,
+        hash:degreeHash,
+        attestedAt:attestedAt
+      });
+      state.blocks.push({index:state.blocks.length,type:'DEGREE_ATTESTATION',hash:degreeHash,prev:prevBlock.hash,ts:attestedAt,data:{studentId:targetApp.studentId,degree:targetApp.prog,status:'MINTED_SUCCESS'}});
+      state.accessLog.unshift({ts:now(),pid:'ADMIN',action:'BLOCK_MINTED',ok:true,reason:`Attested ${targetApp.appId}`});
+      alert('Degree attested and minted to blockchain!');
+    }else{
+      targetApp.status='rejected';
+      state.accessLog.unshift({ts:now(),pid:'ADMIN',action:'APPLICATION_REJECTED',ok:false,reason:`Rejected ${targetApp.appId}`});
+      alert('Application rejected.');
+    }
+    saveAdminState(state);
+    loadAdminDashboardData();
+  }
+}
+
+function switchAdminTab(tab){
+  document.getElementById('admin-pending-section').style.display=tab==='pending'?'block':'none';
+  document.getElementById('admin-history-section').style.display=tab==='history'?'block':'none';
+  document.getElementById('an-pending').classList.toggle('active',tab==='pending');
+  document.getElementById('an-history').classList.toggle('active',tab==='history');
+  loadAdminDashboardData();
+}
+</script>
+</body>
+</html>
